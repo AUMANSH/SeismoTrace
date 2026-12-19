@@ -6,7 +6,11 @@ import {HomePage, MethodPage} from './StoryPages.jsx';
 import '../dist/styles.css';
 import './site.css';
 
-const links={home:'./index.html',live:'./live.html',replay:'./replay.html',analyze:'./analyze.html',method:'./method.html'};
+const pageFiles={home:'index',live:'live',replay:'replay',analyze:'analyze',method:'method'};
+const links=Object.fromEntries(Object.entries(pageFiles).map(([page,file])=>
+  [page,`./${file}.html?v=${__RELEASE_VERSION__}`]));
+const loadCatalog=()=>import('../dist/app.mjs');
+const loadAnalysis=()=>import('../dist/personal-ui.mjs');
 const pages=[['home','Overview'],['live','Live earthquakes'],['replay','Event revisions'],['analyze','Analyze your data'],['method','Data & methods']];
 const current=document.body.dataset.page;
 const catalog=current==='live'||current==='replay';
@@ -28,8 +32,8 @@ function Header() {
 }
 function App() {
   useEffect(()=>{
-    const file=catalog?'./app.mjs':current==='analyze'?'./personal-ui.mjs':null;
-    if(file)void import(/* @vite-ignore */ new URL(file+'?v='+__RUNTIME_VERSION__,document.baseURI).href).catch(()=>{
+    const load=catalog?loadCatalog:current==='analyze'?loadAnalysis:null;
+    if(load)void load().catch(()=>{
       const alert=document.getElementById('boot-error'); alert.hidden=false;
     });
   },[]);
