@@ -7,6 +7,7 @@ import {createGlobe} from './globe.mjs';
 const $=id=>document.getElementById(id);
 const svgNS='http://www.w3.org/2000/svg';
 const pageSize=12;
+const replayPage=document.body.dataset.page==='replay';
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const count=new Intl.NumberFormat('en-US');
@@ -23,7 +24,7 @@ let history=restoreHistory(storage);
 let storageUsable=true;
 
 const state={
-  mode:'live', feed:$('feed').value, liveCache:new Map(), snapshot:null, replay:null, selected:null,
+  mode:replayPage?'archive':'live', feed:$('feed').value, liveCache:new Map(), snapshot:null, replay:null, selected:null,
   cursor:100, page:1, request:0, controller:null, replayRequest:0, playTimer:null,
 };
 const tag=(type,text,cls)=>{
@@ -68,7 +69,7 @@ function switchMode(mode) {
   $('replay-controls').hidden=mode==='live';
   $('feed').disabled=mode!=='live';
   $('refresh').disabled=mode!=='live';
-  $('demo-toggle').textContent=mode==='live'?'Open replay example':'Return to live feed';
+  $('demo-toggle').textContent=replayPage?'Reload sample':mode==='live'?'Open replay example':'Return to live feed';
 }
 async function fetchLive() {
   if(state.mode!=='live'||$('catalog-workspace').hidden) return;
@@ -132,7 +133,7 @@ function setObservation(index) {
 }
 async function toggleReplay() {
   const generation=++state.replayRequest;
-  if(state.mode==='archive'){
+  if(state.mode==='archive'&&!replayPage){
     switchMode('live');
     state.snapshot=state.liveCache.get(state.feed)??null;
     showLiveStatus(state.snapshot);render();void fetchLive();return;
@@ -479,15 +480,10 @@ map.addEventListener('pointerup',endDrag);
 map.addEventListener('pointercancel',endDrag);
 map.addEventListener('pointerleave',e=>{if(camera.gesture&&!camera.gesture.drag)endDrag(e);});
 
-document.addEventListener('seismotrace:workspace',event=>{
-  if(event.detail.personal){
-    state.controller?.abort();state.controller=null;state.request++;
-    $('refresh').removeAttribute('aria-busy');stopPlay();
-  } else {
-    render();if(state.mode==='live')void fetchLive();
-  }
-});
 const setClock=()=>$('utc-clock').textContent=clock.format(Date.now())+' UTC';
 renderGraticule();setClock();setInterval(setClock,1000);render();
 setInterval(()=>{if(document.visibilityState==='visible'&&!state.controller&&state.mode==='live')void fetchLive();},60_000);
-void fetchLive();
+if(replayPage){
+  $('feed').disabled=true;$('refresh').disabled=true;
+  void toggleReplay();
+} else void fetchLive();

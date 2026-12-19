@@ -22,17 +22,6 @@ const status=$('personal-status'), output=$('personal-output'), axis=$('personal
 const location=$('personal-location');
 let latest=null, mapped=[], sample=false, globe=null, lon=0, lat=0;
 
-function enter(personal) {
-  $('catalog-workspace').hidden=personal;
-  $('personal-workspace').hidden=!personal;
-  $('source-pill').hidden=personal;
-  $('open-catalog').setAttribute('aria-pressed',String(!personal));
-  $('open-personal').setAttribute('aria-pressed',String(personal));
-  document.dispatchEvent(new CustomEvent('seismotrace:workspace',{detail:{personal}}));
-}
-$('open-catalog').addEventListener('click',()=>enter(false));
-$('open-personal').addEventListener('click',()=>enter(true));
-
 function invalidate() {
   output.hidden=true;$('personal-warnings').hidden=true;
   status.textContent='';latest=null;mapped=[];
