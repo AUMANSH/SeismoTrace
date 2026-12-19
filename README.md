@@ -1,0 +1,107 @@
+# SeismoTrace
+
+**An earthquake catalog observatory that makes data revisions visible.**
+
+A live map can tell you the latest reported magnitude. It can't tell you
+whether the same event was shown differently ten minutes ago. SeismoTrace
+separates the **event clock**, the **source revision clock**, and the
+**observation clock**, so the latest view and a past view can both be explained.
+
+This is a portfolio engineering project, not a warning, forecast, or emergency
+decision system. It reads public data from the [USGS real-time GeoJSON
+feeds](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php). The map
+uses public-domain [Natural Earth](https://www.naturalearthdata.com/) land geometry.
+
+## Try the investigation
+
+1. **Open the live feed**, rotate the globe or switch to the flat map, filter events, and select a map point. Compare its
+   reported event time, last source update, and original USGS event link.
+2. **Replay event time** to see the ordering within the current catalog window.
+   This is not the same as reconstructing what the feed showed at an earlier time.
+3. **Open the bundled revision replay.** This clearly labeled synthetic scenario
+   demonstrates the exact moment a later observation supersedes an earlier
+   estimate. Loading the same catalog again is not a new event revision.
+4. **Keep a durable local ledger.** Run the Python collector, export an
+   observation-time cutoff, and import the JSON into the browser.
+   
+The hosted explorer refreshes while open and makes no background monitoring
+promise. The durable ledger is a separately runnable Python CLI;
+it is not running inside the static hosting platform.
+
+## Run locally
+
+No API key or package install. Use Python 3.10+ and a modern browser. From the repository root, serve the static app in `dist/`:
+
+```bash
+python -m http.server 8000 --directory dist
+```
+
+Open `http://localhost:8000`. Live mode needs an internet connection. The
+included replay can run offline after the static files are served.
+
+### Fetch, audit, and replay actual USGS data
+
+```bash
+python -m backend.cli --db seismo.sqlite poll --feed all_day --output live-snapshot.json
+python -m backend.cli --db seismo.sqlite audit --feed all_day
+python -m backend.cli --db seismo.sqlite export --feed all_day --output current.json
+```
+
+Use `--count 0 --every 120` on the collector to continue polling in a foreground
+local process, or `--as-of 2026-12-19T15:00:00Z` with a timestamp covered by your
+ledger to export an exact earlier observation. End continuous polling with Ctrl+C.
+
+### Reproduce the fixture without network access
+
+```bash
+python -m backend.cli sample --output training-replay.json
+python -m backend.cli --db training.sqlite seed
+python -m backend.cli --db training.sqlite history --feed fixture sample-jp
+```
+
+Load `training-replay.json` in the dashboard. No fixture event is presented
+as an actual earthquake. See [architecture and failure model](ARCHITECTURE.md)
+for retention, stale data, and catalog coverage limitations.
+
+## Acceptance criteria
+
+| Challenge | How to evaluate it |
+|---|---|
+| Connect to real data | Live mode shows USGS provenance and separate generation/fetch clocks. |
+| Don't silently rewrite history | Compare exports before and after a known revision. The earlier export keeps the prior values. |
+| Make retrying safe | Re-observe a source revision and check it doesn't create a duplicate version. |
+| Handle feed failure honestly | The dashboard either identifies the last successful value as stale or reports that no feed is available. |
+| Keep the demo reproducible | Use the bundled fixture and run the automated checks without API credentials. |
+
+The problem framing and testable acceptance criteria were inspired by
+[HackerEarth's challenge design guide](https://www.hackerearth.com/blog/crafting-hackathon-problem-statements).
+Code and interface built with AI assistance as a portfolio project. No results
+are presented as a scientific or production reliability benchmark.
+
+## Related tools and what this adds
+
+The [USGS ComCat developer resources](https://earthquake.usgs.gov/data/software/)
+already include an event product timeline, and [ComCat
+documentation](https://earthquake.usgs.gov/data/catalog/products.php) explains
+official product versioning. SeismoTrace is **not** a first claim or a replacement
+for these tools. It focuses on reproducing a *specific consumer's observed
+feed snapshots* across events, including retry, outage, and rolling-window
+behavior. These are different from the official product history.
+
+[Smart India Hackathon](https://sih.gov.in/) informed the public-interest
+problem framing; this is an independent project, not a submission or an
+affiliated product.
+
+## Run the checks
+
+```bash
+python -m unittest discover -s tests -v
+node --test tests/web.test.mjs
+```
+
+The deterministic suites cover observed-time replay, transaction rollback,
+duplicates, stale fallback, validation, local revisions, filters, and CSV
+output.
+
+See the [backend guide](backend/ARCHITECTURE.md) for the complete time model,
+CLI examples, storage invariants, and limitations.
