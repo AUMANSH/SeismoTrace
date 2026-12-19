@@ -18,9 +18,8 @@ uses public-domain [Natural Earth](https://www.naturalearthdata.com/) land geome
    reported event time, last source update, and original USGS event link.
 2. **Replay event time** to see the ordering within the current catalog window.
    This is not the same as reconstructing what the feed showed at an earlier time.
-3. **Open the bundled revision replay.** This clearly labeled synthetic scenario
-   demonstrates the exact moment a later observation supersedes an earlier
-   estimate. Loading the same catalog again is not a new event revision.
+3. **Open Event revisions and import a saved catalog.** Loading the same catalog
+   again is not a new event revision. The page starts empty and never injects a sample.
 4. **Keep a durable local ledger.** Run the Python collector, export an
    observation-time cutoff, and import the JSON into the browser.
    
@@ -36,8 +35,7 @@ No API key or package install. Use Python 3.10+ and a modern browser. From the r
 python -m http.server 8000 --directory dist
 ```
 
-Open `http://localhost:8000`. Live mode needs an internet connection. The
-included replay can run offline after the static files are served.
+Open `http://localhost:8000`. Live data needs an internet connection. The revision browser can run offline with a real saved observation file.
 
 ### Fetch, audit, and replay actual USGS data
 
@@ -59,8 +57,10 @@ python -m backend.cli --db training.sqlite seed
 python -m backend.cli --db training.sqlite history --feed fixture sample-jp
 ```
 
-Load `training-replay.json` in the dashboard. No fixture event is presented
-as an actual earthquake. See [architecture and failure model](ARCHITECTURE.md)
+These synthetic examples are for CLI and automated testing only. They are not
+shown on the website, and the public revision page rejects training fixtures.
+For example, the offline fixture illustrates M4.8 first, then M4.5, then M4.6
+for an invented event. See [architecture and failure model](ARCHITECTURE.md)
 for retention, stale data, and catalog coverage limitations.
 
 ## Acceptance criteria
@@ -94,11 +94,12 @@ affiliated product.
 
 ## Web app: five pages
 
-The React frontend’s five pages each have their own URL: Home, Live, Replay,
-Analyze, and Method. The Live page is the only page that polls USGS. Replay
-opens a labeled synthetic example by default; Analyze works locally with
-no upload. The dashboard and charts reuse the existing catalog models and
-projection.
+The React frontend has five pages: Overview, Live earthquakes, Event revisions,
+Analyze your data, and Data & methods. Overview fetches recent USGS events once
+and lets you inspect their magnitudes; Live earthquakes refreshes periodically
+while visible. Event revisions starts empty and accepts real observation files.
+Analyze is empty until the visitor enters their data. Nothing entered there
+is uploaded, stored, or mixed with USGS results.
 
 The frontend is built with Node.js and Vite. The output is static, so GitHub
 Pages runs it without a Node server. The Python/SQLite collector is separate.
