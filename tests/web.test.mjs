@@ -13,7 +13,7 @@ function feature({id='usfixture',mag=4.2,place='Near coast', updated=moment,coor
 }
 const message=(features)=>({type:'FeatureCollection',metadata:{generated:moment},features});
 const event=normalizeGeoJson(message([feature()])).events[0];
-const readFixture=()=>JSON.parse(readFileSync(new URL('../dist/replay.json',import.meta.url),'utf8'));
+const readFixture=()=>JSON.parse(readFileSync(new URL('./replay.fixture.json',import.meta.url),'utf8'));
 
 test('fixed feed URL allowlist, including inherited keys rejection',()=>{
   for(const key of Object.keys(FEEDS)) assert.match(feedUrl(key),/^https:\/\/earthquake\.usgs\.gov\/earthquakes\/feed\/v1\.0\/summary\/.+\.geojson$/);

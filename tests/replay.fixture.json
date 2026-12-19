@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "kind": "seismotrace-replay",
+  "snapshots": [
+    {
+      "schema_version": 1,
+      "source": {
+        "name": "Synthetic training fixture",
+        "mode": "fixture",
+        "feed": "fixture:replay",
+        "url": null,
+        "generated_at": "2025-03-15T12:04:55.000000Z",
+        "freshness": "sample",
+        "age_seconds_at_cutoff": 5,
+        "last_failure": null
+      },
+      "observed_at": "2025-03-15T12:05:00.000000Z",
+      "as_of": "2025-03-15T12:05:00.000000Z",
+      "events": [
+        {
+          "alert": null,
+          "depth_km": 38.0,
+          "event_type": "earthquake",
+          "id": "sample-jp",
+          "latitude": 39.6,
+          "longitude": 144.22,
+          "magnitude": 4.8,
+          "place": "offshore Japan",
+          "status": "automatic",
+          "time": "2025-03-15T12:01:15.000000Z",
+          "title": "Training event: offshore Japan",
+          "tsunami": false,
+          "updated": "2025-03-15T12:02:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "observed_at": "2025-03-15T12:05:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 20.0,
+          "event_type": "earthquake",
+          "id": "sample-mx",
+          "latitude": 15.65,
+          "longitude": -96.6,
+          "magnitude": 3.6,
+          "place": "southern Mexico",
+          "status": "automatic",
+          "time": "2025-03-15T11:54:30.000000Z",
+          "title": "Training event: southern Mexico",
+          "tsunami": false,
+          "updated": "2025-03-15T11:56:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "observed_at": "2025-03-15T12:05:00.000000Z"
+        }
+      ],
+      "stats": {
+        "event_count": 2,
+        "version_count": 2,
+        "revision_count": 0,
+        "distinct_events_observed": 2,
+        "new_versions_in_poll": 2
+      },
+      "polls": [
+        {
+          "observed_at": "2025-03-15T12:05:00.000000Z",
+          "generated_at": "2025-03-15T12:04:55.000000Z",
+          "event_count": 2,
+          "new_versions": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": {
+        "name": "Synthetic training fixture",
+        "mode": "fixture",
+        "feed": "fixture:replay",
+        "url": null,
+        "generated_at": "2025-03-15T12:11:49.000000Z",
+        "freshness": "sample",
+        "age_seconds_at_cutoff": 11,
+        "last_failure": null
+      },
+      "observed_at": "2025-03-15T12:12:00.000000Z",
+      "as_of": "2025-03-15T12:12:00.000000Z",
+      "events": [
+        {
+          "alert": null,
+          "depth_km": 4.3,
+          "event_type": "earthquake",
+          "id": "sample-ca",
+          "latitude": 38.82,
+          "longitude": -122.64,
+          "magnitude": 2.1,
+          "place": "northern California",
+          "status": "automatic",
+          "time": "2025-03-15T12:10:00.000000Z",
+          "title": "Training event: northern California",
+          "tsunami": false,
+          "updated": "2025-03-15T12:10:40.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "observed_at": "2025-03-15T12:12:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 38.0,
+          "event_type": "earthquake",
+          "id": "sample-jp",
+          "latitude": 39.6,
+          "longitude": 144.22,
+          "magnitude": 4.8,
+          "place": "offshore Japan",
+          "status": "automatic",
+          "time": "2025-03-15T12:01:15.000000Z",
+          "title": "Training event: offshore Japan",
+          "tsunami": false,
+          "updated": "2025-03-15T12:02:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "observed_at": "2025-03-15T12:12:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 20.0,
+          "event_type": "earthquake",
+          "id": "sample-mx",
+          "latitude": 15.65,
+          "longitude": -96.6,
+          "magnitude": 3.6,
+          "place": "southern Mexico",
+          "status": "automatic",
+          "time": "2025-03-15T11:54:30.000000Z",
+          "title": "Training event: southern Mexico",
+          "tsunami": false,
+          "updated": "2025-03-15T11:56:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "observed_at": "2025-03-15T12:12:00.000000Z"
+        }
+      ],
+      "stats": {
+        "event_count": 3,
+        "version_count": 3,
+        "revision_count": 0,
+        "distinct_events_observed": 3,
+        "new_versions_in_poll": 1
+      },
+      "polls": [
+        {
+          "observed_at": "2025-03-15T12:05:00.000000Z",
+          "generated_at": "2025-03-15T12:04:55.000000Z",
+          "event_count": 2,
+          "new_versions": 2
+        },
+        {
+          "observed_at": "2025-03-15T12:12:00.000000Z",
+          "generated_at": "2025-03-15T12:11:49.000000Z",
+          "event_count": 3,
+          "new_versions": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": {
+        "name": "Synthetic training fixture",
+        "mode": "fixture",
+        "feed": "fixture:replay",
+        "url": null,
+        "generated_at": "2025-03-15T12:12:56.000000Z",
+        "freshness": "sample",
+        "age_seconds_at_cutoff": 4,
+        "last_failure": null
+      },
+      "observed_at": "2025-03-15T12:13:00.000000Z",
+      "as_of": "2025-03-15T12:13:00.000000Z",
+      "events": [
+        {
+          "alert": null,
+          "depth_km": 4.3,
+          "event_type": "earthquake",
+          "id": "sample-ca",
+          "latitude": 38.82,
+          "longitude": -122.64,
+          "magnitude": 2.1,
+          "place": "northern California",
+          "status": "automatic",
+          "time": "2025-03-15T12:10:00.000000Z",
+          "title": "Training event: northern California",
+          "tsunami": false,
+          "updated": "2025-03-15T12:10:40.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "observed_at": "2025-03-15T12:13:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 31.5,
+          "event_type": "earthquake",
+          "id": "sample-jp",
+          "latitude": 39.66,
+          "longitude": 144.08,
+          "magnitude": 4.5,
+          "place": "offshore Japan",
+          "status": "reviewed",
+          "time": "2025-03-15T12:01:16.000000Z",
+          "title": "Training event: offshore Japan",
+          "tsunami": false,
+          "updated": "2025-03-15T12:08:10.000000Z",
+          "url": null,
+          "revision": 2,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:13:00.000000Z",
+          "observed_at": "2025-03-15T12:13:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 20.0,
+          "event_type": "earthquake",
+          "id": "sample-mx",
+          "latitude": 15.65,
+          "longitude": -96.6,
+          "magnitude": 3.6,
+          "place": "southern Mexico",
+          "status": "automatic",
+          "time": "2025-03-15T11:54:30.000000Z",
+          "title": "Training event: southern Mexico",
+          "tsunami": false,
+          "updated": "2025-03-15T11:56:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "observed_at": "2025-03-15T12:13:00.000000Z"
+        }
+      ],
+      "stats": {
+        "event_count": 3,
+        "version_count": 4,
+        "revision_count": 1,
+        "distinct_events_observed": 3,
+        "new_versions_in_poll": 1
+      },
+      "polls": [
+        {
+          "observed_at": "2025-03-15T12:05:00.000000Z",
+          "generated_at": "2025-03-15T12:04:55.000000Z",
+          "event_count": 2,
+          "new_versions": 2
+        },
+        {
+          "observed_at": "2025-03-15T12:12:00.000000Z",
+          "generated_at": "2025-03-15T12:11:49.000000Z",
+          "event_count": 3,
+          "new_versions": 1
+        },
+        {
+          "observed_at": "2025-03-15T12:13:00.000000Z",
+          "generated_at": "2025-03-15T12:12:56.000000Z",
+          "event_count": 3,
+          "new_versions": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": {
+        "name": "Synthetic training fixture",
+        "mode": "fixture",
+        "feed": "fixture:replay",
+        "url": null,
+        "generated_at": "2025-03-15T12:18:57.000000Z",
+        "freshness": "sample",
+        "age_seconds_at_cutoff": 3,
+        "last_failure": null
+      },
+      "observed_at": "2025-03-15T12:19:00.000000Z",
+      "as_of": "2025-03-15T12:19:00.000000Z",
+      "events": [
+        {
+          "alert": null,
+          "depth_km": 19.0,
+          "event_type": "earthquake",
+          "id": "sample-cl",
+          "latitude": -39.91,
+          "longitude": -73.98,
+          "magnitude": 4.2,
+          "place": "offshore Chile",
+          "status": "automatic",
+          "time": "2025-03-15T12:15:20.000000Z",
+          "title": "Training event: offshore Chile",
+          "tsunami": false,
+          "updated": "2025-03-15T12:16:00.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:19:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:19:00.000000Z",
+          "observed_at": "2025-03-15T12:19:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 4.3,
+          "event_type": "earthquake",
+          "id": "sample-ca",
+          "latitude": 38.82,
+          "longitude": -122.64,
+          "magnitude": 2.1,
+          "place": "northern California",
+          "status": "automatic",
+          "time": "2025-03-15T12:10:00.000000Z",
+          "title": "Training event: northern California",
+          "tsunami": false,
+          "updated": "2025-03-15T12:10:40.000000Z",
+          "url": null,
+          "revision": 1,
+          "first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:12:00.000000Z",
+          "observed_at": "2025-03-15T12:19:00.000000Z"
+        },
+        {
+          "alert": null,
+          "depth_km": 33.0,
+          "event_type": "earthquake",
+          "id": "sample-jp",
+          "latitude": 39.65,
+          "longitude": 144.1,
+          "magnitude": 4.6,
+          "place": "offshore Japan",
+          "status": "reviewed",
+          "time": "2025-03-15T12:01:16.000000Z",
+          "title": "Training event: offshore Japan",
+          "tsunami": false,
+          "updated": "2025-03-15T12:17:05.000000Z",
+          "url": null,
+          "revision": 3,
+          "first_seen_at": "2025-03-15T12:05:00.000000Z",
+          "version_first_seen_at": "2025-03-15T12:19:00.000000Z",
+          "observed_at": "2025-03-15T12:19:00.000000Z"
+        }
+      ],
+      "stats": {
+        "event_count": 3,
+        "version_count": 6,
+        "revision_count": 2,
+        "distinct_events_observed": 4,
+        "new_versions_in_poll": 2
+      },
+      "polls": [
+        {
+          "observed_at": "2025-03-15T12:05:00.000000Z",
+          "generated_at": "2025-03-15T12:04:55.000000Z",
+          "event_count": 2,
+          "new_versions": 2
+        },
+        {
+          "observed_at": "2025-03-15T12:12:00.000000Z",
+          "generated_at": "2025-03-15T12:11:49.000000Z",
+          "event_count": 3,
+          "new_versions": 1
+        },
+        {
+          "observed_at": "2025-03-15T12:13:00.000000Z",
+          "generated_at": "2025-03-15T12:12:56.000000Z",
+          "event_count": 3,
+          "new_versions": 1
+        },
+        {
+          "observed_at": "2025-03-15T12:19:00.000000Z",
+          "generated_at": "2025-03-15T12:18:57.000000Z",
+          "event_count": 3,
+          "new_versions": 2
+        }
+      ]
+    }
+  ]
+}

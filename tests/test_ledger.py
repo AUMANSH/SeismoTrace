@@ -143,7 +143,7 @@ class LedgerTests(unittest.TestCase):
             exp = subprocess.check_output([*base, "export", "--feed", "fixture", "--as-of", STEP3[0]])
             self.assertEqual(json.loads(exp), packet["snapshots"][2])
             self.assertEqual(packet["kind"], "seismotrace-replay")
-            bundled = Path(__file__).resolve().parents[1] / "dist" / "replay.json"
+            bundled = Path(__file__).resolve().parent / "replay.fixture.json"
             self.assertEqual(packet, json.loads(bundled.read_text(encoding="utf-8")))
             self.assertTrue(all(s["source"]["freshness"] == "sample" for s in packet["snapshots"]))
 

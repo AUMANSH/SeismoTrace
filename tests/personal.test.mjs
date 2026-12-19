@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {example,parseMeasurements,series,summarize} from '../dist/personal-data.mjs';
+import {parseMeasurements,series,summarize} from '../dist/personal-data.mjs';
 
 test('plain magnitudes support separators and retain input order',()=>{
   const {rows,issues}=parseMeasurements('4.8, 5.2\n4.5');
@@ -36,8 +36,8 @@ test('bad headers, empty input, and oversized input fail explicitly',()=>{
   assert.throws(()=>parseMeasurements('1 '.repeat(501)),/500/);
   assert.throws(()=>parseMeasurements(' '.repeat(64001)),/64,000/);
 });
-test('built-in CSV sample is fully mappable and time-aware',()=>{
-  const r=parseMeasurements(example('csv'),'csv');
+test('CSV can provide both times and coordinates on each row',()=>{
+  const r=parseMeasurements('magnitude,time,latitude,longitude\n4.8,2026-01-02T08:00:00Z,38.2,142.1\n5.2,2026-01-02T11:00:00Z,36.4,141.2\n4.5,2026-01-02T15:00:00Z,39.1,143.2','csv');
   assert.equal(r.rows.length,3);
   assert.deepEqual(r.issues,[]);
   assert.ok(r.rows.every(row=>row.lat!==null&&row.lon!==null&&row.time!==null));
