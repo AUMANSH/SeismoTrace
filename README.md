@@ -92,11 +92,22 @@ behavior. These are different from the official product history.
 problem framing; this is an independent project, not a submission or an
 affiliated product.
 
+## Analyze your own data
+
+Open **Analyze your data** to paste numbers like `4.8, 5.2, 4.5`, select
+magnitude or depth, and see the count, mean, median, range, and readings chart.
+For event records, use **Earthquake CSV** with a `magnitude` header. Optional
+columns: `latitude` and `longitude` together, `time` (UTC ISO 8601 with
+seconds and `Z`), `depth_km`, and `place`. The app lists skipped rows with
+reasons, plots locations on a globe, and offers a time axis when timestamps are
+provided. The workspace is limited to 500 records and runs in memory in the
+browser. Nothing you enter is uploaded, stored, or treated as official USGS data.
+
 ## Run the checks
 
 ```bash
 python -m unittest discover -s tests -v
-node --test tests/web.test.mjs
+node --test tests/*.test.mjs
 ```
 
 The deterministic suites cover observed-time replay, transaction rollback,
