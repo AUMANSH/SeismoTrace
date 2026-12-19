@@ -92,6 +92,26 @@ behavior. These are different from the official product history.
 problem framing; this is an independent project, not a submission or an
 affiliated product.
 
+## Web app: five pages
+
+The React frontend’s five pages each have their own URL: Home, Live, Replay,
+Analyze, and Method. The Live page is the only page that polls USGS. Replay
+opens a labeled synthetic example by default; Analyze works locally with
+no upload. The dashboard and charts reuse the existing catalog models and
+projection.
+
+The frontend is built with Node.js and Vite. The output is static, so GitHub
+Pages runs it without a Node server. The Python/SQLite collector is separate.
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m http.server 8000 --directory dist
+```
+
+Open `http://localhost:8000/` for the local frontend. Use Node.js 20.19+ in
+the 20.x series, or 22.12+.
+
 ## Analyze your own data
 
 Open **Analyze your data** to paste numbers like `4.8, 5.2, 4.5`, select

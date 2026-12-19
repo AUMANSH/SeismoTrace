@@ -13,3 +13,6 @@ __pycache__/
 .DS_Store
 
 node_modules/
+
+# React frontend install artifacts
+frontend/node_modules/
