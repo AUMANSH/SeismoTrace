@@ -1,4 +1,4 @@
-import {example,parseMeasurements,series,summarize} from './personal-data.mjs';
+import {parseMeasurements,series,summarize} from './personal-data.mjs';
 import {orthographic,wrapLongitude} from './model.mjs';
 import {createGlobe} from './globe.mjs';
 
@@ -20,7 +20,7 @@ const date=t=>new Date(t).toISOString().slice(0,19).replace('T',' ')+' UTC';
 const input=$('personal-input'), format=$('personal-format'), metric=$('personal-metric');
 const status=$('personal-status'), output=$('personal-output'), axis=$('personal-axis');
 const location=$('personal-location');
-let latest=null, mapped=[], sample=false, globe=null, lon=0, lat=0;
+let latest=null, mapped=[], globe=null, lon=0, lat=0;
 
 function invalidate() {
   output.hidden=true;$('personal-warnings').hidden=true;
@@ -29,20 +29,16 @@ function invalidate() {
 function updateHints() {
   const csv=format.value==='csv';
   $('personal-metric-control').hidden=csv;
-  input.placeholder=csv?'magnitude,latitude,longitude,time,depth_km,place':example('numbers',metric.value);
   $('personal-hint').textContent=csv
     ?'Required header: magnitude. Optional: latitude and longitude together, time (UTC ISO 8601), depth_km, place. Up to 500 records.'
     :'Separate numbers with commas, spaces, or new lines. Up to 500 values.';
 }
 for(const el of [format,metric])el.addEventListener('change',()=>{
-  const wasSample=sample;sample=false;invalidate();updateHints();if(wasSample)input.value='';
+  invalidate();updateHints();
 });
-input.addEventListener('input',()=>{sample=false;invalidate();});
+input.addEventListener('input',invalidate);
 $('personal-clear').addEventListener('click',()=>{
-  sample=false;input.value='';invalidate();input.focus();status.textContent='Readings cleared.';
-});
-$('personal-example').addEventListener('click',()=>{
-  sample=true;input.value=example(format.value,metric.value);analyze();
+  input.value='';invalidate();input.focus();status.textContent='Readings cleared.';
 });
 
 function statsView(rows) {
@@ -70,12 +66,32 @@ function chartView() {
   const grid=[20,65,110,155,200].map(y=>svg('line',{x1:16,x2:584,y1:y,y2:y,class:'personal-gridline'}));
   const points=values.map(({x,y})=>[plotX(x),plotY(y)]);
   const line=svg('polyline',{points:points.map(p=>p.join(',')).join(' '),class:'personal-line'});
-  chart.replaceChildren(...grid,line,...points.map(([x,y],i)=>{
+  chart.replaceChildren(...grid,line,...points.flatMap(([x,y],i)=>{
     const point=svg('circle',{cx:x,cy:y,r:points.length>100?2.1:4,class:'personal-dot'});
     const label=svg('title',{});
     label.textContent=`${chosen==='time'?date(values[i].x):'Reading '+values[i].x}: ${fmt(values[i].y)}`;
-    point.append(label);return point;
+    point.append(label);
+    point.dataset.reading=String(i+1);
+    return [point,svg('circle',{cx:x,cy:y,r:points.length>100?4:9,class:'personal-reading-target','data-reading-target':i+1})];
   }));
+  const slider=$('chart-reading');
+  const picker=$('chart-inspect'), detail=$('chart-reading-detail');
+  picker.hidden=!values.length;
+  slider.max=String(values.length);slider.value='1';slider.disabled=values.length<2;
+  function select(){
+    const n=Number(slider.value);
+    const v=values[n-1];
+    const reading=chosen==='time'?date(v.x):`Reading ${v.x} of ${values.length}`;
+    const text=`${reading}: ${fmt(v.y)}${latest.metric==='depth'?' km':''}`;
+    detail.textContent=text;slider.setAttribute('aria-valuetext',text);
+    for(const point of chart.querySelectorAll('[data-reading]'))point.classList.toggle('active',point.dataset.reading===slider.value);
+  }
+  slider.oninput=select;
+  chart.onclick=event=>{
+    const entry=event.target.closest('[data-reading-target]')?.dataset.readingTarget;
+    if(entry){slider.value=entry;select();}
+  };
+  select();
   const span=chosen==='time'?(x0===x1?date(x0):date(x0)+' to '+date(x1)):'Input order';
   const excluded=latest.rows.length-values.length;
   $('personal-chart-note').textContent=`${title} · ${span}${excluded?` · ${excluded} without timestamps omitted from this chart`:''}`;
@@ -134,7 +150,7 @@ function analyze(){
   try {
     latest=parseMeasurements(input.value,format.value,metric.value);
     const {rows,issues}=latest;
-    status.textContent=`${sample?'Synthetic sample. ':''}${rows.length} accepted · ${issues.length} skipped.`;
+    status.textContent=`${rows.length} accepted · ${issues.length} skipped.`;
     if(issues.length){
       const messages=issues.slice(0,20);
       if(issues.length>20)messages.push(`And ${issues.length-20} more. Check the input for invalid values.`);

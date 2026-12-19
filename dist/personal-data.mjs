@@ -22,15 +22,10 @@ function utc(s) {
   const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?Z$/.exec(s);
   const t=Date.parse(s);
   if(!m||!Number.isFinite(t)||new Date(t).toISOString().slice(0,19)!==s.slice(0,19))
-    throw new Error('Time must be a valid UTC timestamp, e.g. 2026-01-02T08:00:00Z.');
+    throw new Error('Time must be a valid UTC timestamp in ISO 8601 format with seconds and Z.');
   return t;
 }
 const allowed=new Set(['magnitude','latitude','longitude','time','depth_km','place']);
-const sampleNumbers={magnitude:'4.8, 5.2, 4.5',depth:'10, 25.5, 8'};
-export function example(format,metric) {
-  if(format==='numbers') return sampleNumbers[metric];
-  return 'magnitude,latitude,longitude,time,depth_km,place\n4.8,38.2,142.1,2026-01-02T08:00:00Z,24,"Offshore, Japan"\n5.2,36.4,141.2,2026-01-02T11:00:00Z,38,Pacific coast\n4.5,39.1,143.2,2026-01-02T15:00:00Z,16,North Pacific';
-}
 export function parseMeasurements(input,format='numbers',metric='magnitude') {
   if(input.length>MAX_CHARS)throw new Error('Input is too long. Paste at most 64,000 characters.');
   if(!input.trim())throw new Error('Enter some numbers or paste a CSV before analyzing.');

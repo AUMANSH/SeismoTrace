@@ -49,7 +49,7 @@ function setStatus(type,label,note) {
 function showLiveStatus(snapshot, error=false) {
   if (!snapshot) {
     setStatus(error?'error':'loading',error?'Feed unavailable':'Connecting',
-      error?'Could not reach the USGS feed. Retry or open the synthetic replay.':'Requesting the public USGS catalog…');
+      error?'Could not reach the USGS feed. Retry to reconnect.':'Requesting the public USGS catalog…');
     return;
   }
   const age=Math.max(0,Date.now()-snapshot.generated);
@@ -60,16 +60,13 @@ function showLiveStatus(snapshot, error=false) {
   if (snapshot.skipped) $('feed-note').append(` ${snapshot.skipped} malformed record(s) skipped.`);
 }
 function showReplayStatus() {
-  const synthetic=state.snapshot.mode==='fixture';
-  setStatus('archived',synthetic?'Synthetic replay':'Archived snapshot',
-    synthetic?'Fictional catalog records for testing. No live data is shown.':'Imported catalog history. This view does not make live requests.');
+  setStatus('archived','Archived snapshot','Imported catalog history. This view does not make live requests.');
 }
 function switchMode(mode) {
   state.mode=mode; state.selected=null; state.cursor=100; state.page=1; stopPlay();
   $('replay-controls').hidden=mode==='live';
   $('feed').disabled=mode!=='live';
   $('refresh').disabled=mode!=='live';
-  $('demo-toggle').textContent=replayPage?'Reload sample':mode==='live'?'Open replay example':'Return to live feed';
 }
 async function fetchLive() {
   if(state.mode!=='live'||$('catalog-workspace').hidden) return;
@@ -131,28 +128,13 @@ function setObservation(index) {
   state.cursor=100;state.page=1;
   showReplayStatus();render();
 }
-async function toggleReplay() {
-  const generation=++state.replayRequest;
-  if(state.mode==='archive'&&!replayPage){
-    switchMode('live');
-    state.snapshot=state.liveCache.get(state.feed)??null;
-    showLiveStatus(state.snapshot);render();void fetchLive();return;
-  }
-  try {
-    const data=await fetch('replay.json',{credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!data.ok)throw new Error('Sample missing');
-    const dataModel=parseReplay(await data.json());
-    if(generation===state.replayRequest)loadReplay(dataModel,'Bundled pipeline example');
-  } catch {
-    if(generation===state.replayRequest)$('feed-note').textContent='Could not load the example. You can retry or import a snapshot.';
-  }
-}
 async function importReplay(file) {
   if(!file)return;
   const generation=++state.replayRequest;
   try {
     if(file.size>8*1024*1024)throw new Error('Snapshot must be 8 MB or less.');
     const data=parseReplay(JSON.parse(await file.text()));
+    if(data.some(snapshot=>snapshot.mode==='fixture'))throw new Error('Training files are not supported on this site. Import real catalog observations.');
     if(generation===state.replayRequest)loadReplay(data,'Imported snapshot file');
   } catch (error) {
     if(generation===state.replayRequest)$('feed-note').textContent=error instanceof SyntaxError
@@ -371,7 +353,6 @@ function selectEvent(id,source){
 }
 
 $('refresh').addEventListener('click',()=>void fetchLive());
-$('demo-toggle').addEventListener('click',()=>void toggleReplay());
 $('replay-file').addEventListener('change',e=>void importReplay(e.target.files[0]));
 $('replay-step').addEventListener('change',e=>setObservation(Number(e.target.value)));
 $('feed').addEventListener('change',()=>{
@@ -407,11 +388,11 @@ $('export').addEventListener('click',()=>{
   const snapshot=state.snapshot;
   const events=sortEvents(visibleSet().visible,$('sort').value);
   if(!events.length||!snapshot)return;
-  const data=csvExport(events,state.mode==='live'?'live-usgs':snapshot.mode==='fixture'?'synthetic-replay':'archived-usgs',
+  const data=csvExport(events,state.mode==='live'?'live-usgs':'archived-usgs',
     snapshot.generated,snapshot.observed);
   const link=tag('a');
   link.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
-  link.download=`seismotrace-${state.mode==='live'?'live':snapshot.mode==='fixture'?'example':'archive'}-${new Date(snapshot.observed).toISOString().slice(0,10)}.csv`;
+  link.download=`seismotrace-${state.mode==='live'?'live':'archive'}-${new Date(snapshot.observed).toISOString().slice(0,10)}.csv`;
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 });
@@ -485,5 +466,5 @@ renderGraticule();setClock();setInterval(setClock,1000);render();
 setInterval(()=>{if(document.visibilityState==='visible'&&!state.controller&&state.mode==='live')void fetchLive();},60_000);
 if(replayPage){
   $('feed').disabled=true;$('refresh').disabled=true;
-  void toggleReplay();
+  setStatus("archived","No file loaded","Import a real SeismoTrace snapshot or catalog history file.");
 } else void fetchLive();
