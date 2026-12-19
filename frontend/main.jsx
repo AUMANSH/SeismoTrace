@@ -7,22 +7,21 @@ import '../dist/styles.css';
 import './site.css';
 
 const links={home:'./index.html',live:'./live.html',replay:'./replay.html',analyze:'./analyze.html',method:'./method.html'};
-const pages=[['home','Home'],['live','Live'],['replay','Replay'],['analyze','Analyze'],['method','Method']];
+const pages=[['home','Overview'],['live','Live earthquakes'],['replay','Event revisions'],['analyze','Analyze your data'],['method','Data & methods']];
 const current=document.body.dataset.page;
 const catalog=current==='live'||current==='replay';
 function Header() {
   return <header className="topbar site-header">
     <div className="wrap topbar-inner">
       <a href={links.home} className="brand" aria-label="SeismoTrace home">
-        <img src="./mark.svg" alt="" width="34" height="34"/><span>Seismo<span className="brand-light">Trace</span></span>
+        <img src="./mark.svg" alt="" width="34" height="34"/><span>SeismoTrace</span>
       </a>
       <nav className="site-nav" aria-label="Main navigation">
         {pages.map(([key,label])=><a key={key} href={links[key]} aria-current={key===current?'page':undefined}>{label}</a>)}
       </nav>
       <div className="top-tools">
         {catalog&&<><span className="utc-text" id="utc-clock" aria-label="Current UTC time">--:-- UTC</span>
-          <span className="pill" id="source-pill" data-state="loading"><i aria-hidden="true"/><span>{current==='replay'?'Loading sample':'Connecting'}</span></span></>}
-        {current==='analyze'&&<span className="site-kicker">Browser only</span>}
+          <span className="source-state" id="source-pill" data-state="loading"><span>{current==='replay'?'No file loaded':'Connecting'}</span></span></>}
       </div>
     </div>
   </header>;

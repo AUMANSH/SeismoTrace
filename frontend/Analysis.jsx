@@ -4,11 +4,11 @@ export function Analysis() {
   return <section id="personal-workspace" aria-labelledby="personal-title">
       <div className="intro">
         <div>
-          <p className="eyebrow">PERSONAL WORKSPACE</p>
+
           <h1 id="personal-title">Analyze your readings.</h1>
-          <p className="lead">Start with a few numbers, or paste earthquake records to chart their timing and plot their location.</p>
+          <p className="lead">Paste a few numbers or use a CSV to chart earthquake measurements and map their locations.</p>
+          <p className="context-note">Personal readings stay in this browser and are not part of the USGS catalog.</p>
         </div>
-        <span className="pill personal-badge">Local analysis · not USGS</span>
       </div>
       <form id="personal-form" className="panel personal-form">
         <div className="personal-options">
@@ -20,15 +20,13 @@ export function Analysis() {
           </select></div>
         </div>
         <div className="control"><label htmlFor="personal-input">Your readings</label>
-          <textarea id="personal-input" rows="5" maxLength="64000" autoComplete="off" spellCheck="false" placeholder="4.8, 5.2, 4.5" aria-describedby="personal-hint"></textarea>
+          <textarea id="personal-input" rows="5" maxLength="64000" autoComplete="off" spellCheck="false" aria-describedby="personal-hint"></textarea>
           <p className="muted" id="personal-hint">Separate numbers with commas, spaces, or new lines. Up to 500 values.</p>
         </div>
         <div className="personal-actions">
           <button type="submit" className="button primary">Analyze readings</button>
-          <button type="button" className="button" id="personal-example">Use a sample</button>
           <button type="button" className="text-button" id="personal-clear">Clear</button>
         </div>
-        <p className="muted personal-privacy">Your readings stay in this tab. They aren’t uploaded, saved, or mixed with live USGS data.</p>
       </form>
       <p id="personal-status" className="muted personal-status" role="status" aria-live="polite"></p>
       <div className="panel personal-warnings" id="personal-warnings" hidden>
@@ -43,6 +41,11 @@ export function Analysis() {
           </div>
           <div className="personal-chart-wrap"><svg id="personal-chart" viewBox="0 0 600 220" role="img" aria-label="Readings chart"></svg></div>
           <p className="muted personal-chart-note" id="personal-chart-note"></p>
+          <div className="chart-inspect" id="chart-inspect" hidden>
+            <label htmlFor="chart-reading">Inspect a reading</label>
+            <input id="chart-reading" type="range" min="1" max="1" defaultValue="1" aria-describedby="chart-reading-detail"/>
+            <output id="chart-reading-detail" htmlFor="chart-reading"></output>
+          </div>
         </section>
         <section className="panel personal-section" id="personal-map-panel" aria-labelledby="personal-map-title" hidden>
           <div className="panel-head">
