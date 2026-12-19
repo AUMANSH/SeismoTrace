@@ -71,7 +71,7 @@ function switchMode(mode) {
   $('demo-toggle').textContent=mode==='live'?'Open replay example':'Return to live feed';
 }
 async function fetchLive() {
-  if(state.mode!=='live') return;
+  if(state.mode!=='live'||$('catalog-workspace').hidden) return;
   const key=state.feed;
   state.controller?.abort();
   const controller=new AbortController();
@@ -479,6 +479,14 @@ map.addEventListener('pointerup',endDrag);
 map.addEventListener('pointercancel',endDrag);
 map.addEventListener('pointerleave',e=>{if(camera.gesture&&!camera.gesture.drag)endDrag(e);});
 
+document.addEventListener('seismotrace:workspace',event=>{
+  if(event.detail.personal){
+    state.controller?.abort();state.controller=null;state.request++;
+    $('refresh').removeAttribute('aria-busy');stopPlay();
+  } else {
+    render();if(state.mode==='live')void fetchLive();
+  }
+});
 const setClock=()=>$('utc-clock').textContent=clock.format(Date.now())+' UTC';
 renderGraticule();setClock();setInterval(setClock,1000);render();
 setInterval(()=>{if(document.visibilityState==='visible'&&!state.controller&&state.mode==='live')void fetchLive();},60_000);

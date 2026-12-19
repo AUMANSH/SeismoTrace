@@ -10,6 +10,7 @@
   <link rel="preload" href="manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.mjs" type="module"></script>
+  <script src="personal-ui.mjs" type="module"></script>
 </head>
 <body>
   <a href="#workspace" class="skip">Skip to workspace</a>
@@ -28,6 +29,11 @@
   </header>
 
   <main class="wrap workspace" id="workspace">
+    <nav class="workspace-switch" aria-label="Data workspace">
+      <button type="button" class="button" id="open-catalog" aria-pressed="true" aria-controls="catalog-workspace">Live catalog</button>
+      <button type="button" class="button" id="open-personal" aria-pressed="false" aria-controls="personal-workspace">Analyze your data</button>
+    </nav>
+    <div id="catalog-workspace">
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p class="eyebrow"><span class="eyeline"></span> EARTHQUAKE OBSERVABILITY</p>
@@ -150,6 +156,75 @@
       </div>
       <div class="pager" id="pager" hidden>
         <button id="previous" class="button" type="button">Previous</button><span id="page-number" class="muted"></span><button id="next" class="button" type="button">Next</button>
+      </div>
+    </section>
+    </div>
+    <section id="personal-workspace" aria-labelledby="personal-title" hidden>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">PERSONAL WORKSPACE</p>
+          <h1 id="personal-title">Analyze your readings.</h1>
+          <p class="lead">Start with a few numbers, or paste earthquake records to chart their timing and plot their location.</p>
+        </div>
+        <span class="pill personal-badge">Local analysis · not USGS</span>
+      </div>
+      <form id="personal-form" class="panel personal-form">
+        <div class="personal-options">
+          <div class="control"><label for="personal-format">Input format</label><select id="personal-format">
+            <option value="numbers">Just numbers</option><option value="csv">Earthquake CSV</option>
+          </select></div>
+          <div class="control" id="personal-metric-control"><label for="personal-metric">Measure</label><select id="personal-metric">
+            <option value="magnitude">Magnitude</option><option value="depth">Depth (km)</option>
+          </select></div>
+        </div>
+        <div class="control"><label for="personal-input">Your readings</label>
+          <textarea id="personal-input" rows="5" maxlength="64000" autocomplete="off" spellcheck="false" placeholder="4.8, 5.2, 4.5" aria-describedby="personal-hint"></textarea>
+          <p class="muted" id="personal-hint">Separate numbers with commas, spaces, or new lines. Up to 500 values.</p>
+        </div>
+        <div class="personal-actions">
+          <button type="submit" class="button primary">Analyze readings</button>
+          <button type="button" class="button" id="personal-example">Use a sample</button>
+          <button type="button" class="text-button" id="personal-clear">Clear</button>
+        </div>
+        <p class="muted personal-privacy">Your readings stay in this tab. They aren’t uploaded, saved, or mixed with live USGS data.</p>
+      </form>
+      <p id="personal-status" class="muted personal-status" role="status" aria-live="polite"></p>
+      <div class="panel personal-warnings" id="personal-warnings" hidden>
+        <h2>Readings not included</h2><ul id="personal-issues"></ul>
+      </div>
+      <div id="personal-output" hidden>
+        <section class="grid-stats personal-stats" aria-label="Summary of accepted readings" id="personal-stats"></section>
+        <section class="panel personal-section" aria-labelledby="personal-chart-title">
+          <div class="panel-head">
+            <div><p class="section-tag">READING SERIES</p><h2 id="personal-chart-title">Readings chart</h2></div>
+            <div class="control" id="personal-axis-control" hidden><label for="personal-axis">Horizontal axis</label><select id="personal-axis"><option value="order">Input order</option><option value="time">Event time (UTC)</option></select></div>
+          </div>
+          <div class="personal-chart-wrap"><svg id="personal-chart" viewBox="0 0 600 220" role="img" aria-label="Readings chart"></svg></div>
+          <p class="muted personal-chart-note" id="personal-chart-note"></p>
+        </section>
+        <section class="panel personal-section" id="personal-map-panel" aria-labelledby="personal-map-title" hidden>
+          <div class="panel-head">
+            <div><p class="section-tag">USER-PROVIDED LOCATIONS</p><h2 id="personal-map-title">Readings globe</h2></div>
+            <div class="control"><label for="personal-location">Center on a reading</label><select id="personal-location"></select></div>
+          </div>
+          <div class="map-viewport personal-globe" data-projection="globe">
+            <canvas id="personal-surface" aria-hidden="true"></canvas>
+            <svg id="personal-map" viewBox="0 0 1000 500" role="img" aria-label="Globe displaying user-provided locations"></svg>
+          </div>
+          <div class="personal-map-footer">
+            <p class="muted" id="personal-map-note"></p>
+            <div class="personal-actions" role="group" aria-label="Rotate globe">
+              <button type="button" class="button" data-rotate="-30" aria-label="Rotate west">West</button>
+              <button type="button" class="button" data-rotate="30" aria-label="Rotate east">East</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel personal-section" aria-labelledby="personal-preview-title">
+          <div class="panel-head"><div><p class="section-tag">ACCEPTED INPUT</p><h2 id="personal-preview-title">Readings table</h2></div></div>
+          <div class="table-scroll personal-table" tabindex="0" role="region" aria-label="Accepted readings, scroll for all rows and columns">
+            <table><thead><tr id="personal-head"></tr></thead><tbody id="personal-rows"></tbody></table>
+          </div>
+        </section>
       </div>
     </section>
     <footer class="foot"><p>Educational catalog browser. Not an alerting, forecasting, or emergency tool.</p><p>Event times are in UTC. Catalog entries can change. <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noopener noreferrer">Feed specification ↗</a></p></footer>
